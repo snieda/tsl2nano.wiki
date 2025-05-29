@@ -4621,8 +4621,8 @@ Example .env file:
 	JAVAX_NET_DEBUG=-Djavax.net.debug=all
 	# JAVAX_TRUSTSTORE=-Djavax.net.ssl.trustStore=nanoh5.pks
 	# JAVAX_TRUSTPASSWD=-Djavax.net.ssl.trustStorePassword=nanoh5
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you start the second line comment of the .env example file, you can set all that variables on heroku for you remote application.
 
@@ -5177,30 +5177,3 @@ hint II: a script (upgrade-old-tsl2-apps.sh) to do this is inside the resources 
  2.5.6  | 04.05.2025 | h5:+CMSBean, +admin: provide sample applications, prod/admin switch, adding users, layout: additional left/right panels and info menu
  2.5.7  | 25.05.2025 | hotfix: running on android, windows, fixes on openapi, sampleapplications, OSSRH -> maven central portal
 |------ | ---------- | -----------
-
-![entity-configuration](https://github.com/user-attachments/assets/5dbdcae8-2c4d-4668-a7e7-167963a4394f)
-![application+datbase-login](https://github.com/user-attachments/assets/405141e5-d843-4f01-b522-a9eb5a6f7e10)
-![entity-attribute-configuration](https://github.com/user-attachments/assets/10310ef5-c194-44d9-b817-0df74b333d40)
-![entity-browser-mobile](https://github.com/user-attachments/assets/a03b6d7a-f45e-4402-a0a9-23a1a72badd0)
-![entity-browser](https://github.com/user-attachments/assets/8121e232-3b95-4ecc-bcae-1553c72fcf4c)
-![entity-detaildialog](https://github.com/user-attachments/assets/b7efa180-27e3-4f45-ba85-155e408fb806)
-![entity-searchdialog](https://github.com/user-attachments/assets/6acd2256-c406-4800-a3ae-3c0924734ca8)
-![anyway](https://github.com/user-attachments/assets/ae833490-1549-4b24-be59-a04d31ced028)
-![genericservice-hierarchy](https://github.com/user-attachments/assets/fb7f01f0-5820-4d3e-916c-e189477b818a)
-![beanconfigator](https://github.com/user-attachments/assets/fa0bb53c-6ed3-4211-8523-f54a32d1a78e)
-![attributeconfigurator-new](https://github.com/user-attachments/assets/06a33a7b-8d2f-4e8e-8158-ca4a909a998a)
-![attribute-declaration-new](https://github.com/user-attachments/assets/be43414c-e6ed-4594-b9c3-f71269d8b6de)
-![h5 sample config compositor detail](https://github.com/user-attachments/assets/56e0d7e2-1f6c-42be-9d04-60a84563c681)
-![h5 sample compositor](https://github.com/user-attachments/assets/d12c4584-961a-4dba-8ff4-95e2c8f25139)
-![h5 sample database](https://github.com/user-attachments/assets/f212e94a-7628-44d9-a4d1-ce8fd85d9492)
-![h5 sample config compositor](https://github.com/user-attachments/assets/afda5b06-d41a-4717-bd74-040c8c42c4bb)
-![h5 sample entity-print](https://github.com/user-attachments/assets/9add57b1-5d62-4293-a329-d76635f2ff01)
-![h5 sample entity-config](https://github.com/user-attachments/assets/6497deb5-a94c-4f54-8c96-0c06dfb4fbe8)
-![h5 sample entity](https://github.com/user-attachments/assets/eb71e116-42c2-44d2-9317-a77f99fc50f4)
-![h5 sample entity-types](https://github.com/user-attachments/assets/782b9e04-c5f8-4d73-9ffb-6a3da085ba0f)
-![h5 sample entity-search](https://github.com/user-attachments/assets/91ff0dd6-39f6-4b15-9bb1-22184a0d5d77)
-![h5 sample persistence](https://github.com/user-attachments/assets/88474281-5998-4923-b26a-f5e9a52ff043)
-![h5 sample start](https://github.com/user-attachments/assets/b1012522-4df8-4e5c-ba0f-8591f00dc6a7)
-![nano-h5-overview](https://github.com/user-attachments/assets/a4a56dd0-e386-4789-a4ab-706a58028815)
-![nano h5 attributes](https://github.com/user-attachments/assets/2e0c3177-20b4-45cc-ba58-5298462cdf81)
-![valueexpression-hierarachy](https://github.com/user-attachments/assets/fe382696-e0d6-4402-8060-653e31bbf99f)

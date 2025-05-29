@@ -1,9 +1,10 @@
 <font size="6" align="center">FullRelation Nano.H5<br/></font>
-<font size="-1">&copy; Thomas Schneider 2012-2023
+<font size="-1">&copy; Thomas Schneider 2012-2025
 <br/>
-<a href="http://sourceforge.net/projects/tsl2nano/files/1.1.0/tsl2.nano.h5.1.1.0.jar/download">Download on sourceforge</a>
+<a href="https://sourceforge.net/projects/tsl2nano/files/latest/download">Download from sourceforge</a>
+<a href="https://repo.maven.apache.org/maven2/net/sf/tsl2nano/tsl2.nano.h5/2.5.7/tsl2.nano.h5-2.5.7.jar">Download from maven-central</a>
 <br/>
-<a href="http://sourceforge.net/projects/tsl2nano/files/1.1.0/nano.h5.jnlp">Start Nano.H5 through WebStart</a>
+<a href="http://sourceforge.net/projects/tsl2nano/files/2.5.4/nano.h5.jnlp">Start Nano.H5 through WebStart</a>
 </font>
 <p/>
 
@@ -49,24 +50,28 @@ All packages (under name *tsl2nano*) are available in maven central, sourceforge
 ### Features and Technical Goals
 
 * pure model implementation + platform independence (naked objects, works on android, too).
+* can be run/served on android through termux starting the jar file
+* UI is OS/Display independent. The Html Style will adjust the look on each display
 * small, having as less as possible static dependencies to other libraries
 * using with zero code possible
 * everything has a default - all defaults are configurable (Convention over Configuration)
 * application, session and entity behaviors are configurable
 * implementation through simple java beans + optional bean presenters
-* you develop ui independent, but are able to use ui dependent extensions.
+* you develop ui independent, but you are able to use ui dependent extensions.
 * no new language to learn. knowing html5 allows to improve layout and styling.
 * navigates through given beans, showing bean-lists and bean-detail dialogs.
-* resolves all bean/entity relations to be browsed.
+* resolves all bean/entity relations to be browsed (showing assist/comboboxes to select available items).
 * navigation can be a configurable sql-property-workflow, a specification workflow  - or simply an entity browser 
 * pre-defines formatting, validation and presentation of relations
-* pure html-5 (no javascript, only html5-scripting-api for websockets)
+* pure html-5 (javascript only html5-scripting-api for websockets)
 * jvm scripts like javascript, groovy and python can be included by rules using the java scriptengine
 * using websockets to show status messages, input-assist and dependency field or timer refreshing
 * using websockets to provide a chat system
+* websockets: interactive actions on images: 
 * pure jpa - jpa-annotations are read to resolve attribute-presentation
 * independent of a special o/r mapper. all o/r mappers supporting javax.persistence with an EntityManager are usable.
 * simple database replication on user-loaded data - offline working possible
+* database/json/xml replication through entity replication (using hibernate.replicate)
 * full key-navigation (shortcuts)
 * framework designs interfaces and provides extendable implementations
 * useable as standalone or web-service (with offline access), can connect to application-server or works standalone.
@@ -79,6 +84,8 @@ All packages (under name *tsl2nano*) are available in maven central, sourceforge
 * secure connection over https and wss (_app.ssl.activate=true)
 * supporting yaml on environment and bean configurations.
 * update mechanism
+* own simple JSon/Yaml/Xml de-/serializer implementation
+* plugin system povides possiblity to change output through own implementations on all important code points
 * injecting own logic on the forms html dom document
 * inject own logic in all phases of presenting through annotations
 * show complex dialogs through websockets to edit beans without leaving the current page
@@ -87,6 +94,11 @@ All packages (under name *tsl2nano*) are available in maven central, sourceforge
 * JSON representation (with optional recursion: "tsl2.json.recursive: true")
 * generic import mechanism of flat data (csv, etc)
 * document/specification based full configuration/extension for non-coding or low-coding
+* json/yaml/xml de-/serialization (object mapping) (only 750 lines of code ;-) )
+* clickable color-themes (mouse click at top left corner (left of beanEx Icon)
+* event sourcing: through tsl2.nano.cursus (persists the state of a business entity as a sequence of state-changing events)
+* is able to evaluate beans through a file or content managment system (CMS)
+
 * planned interfaces:
 	* xsd-->bean
 	* java-interface-->java-bean (mock through internal proxy)
@@ -108,7 +120,7 @@ It is possible to use an ejb container in an application server, but the default
 The base frameworks are grown through input of two industrial projects. the first project had to build a software fully configurable through a database. The second was a financial project.
 
 tested project-environments:
-* windows-xp, windows 7-10, windows-terminal-server, ubuntu 12-21
+* windows-xp, windows 7-10, windows-terminal-server, ubuntu 12-24
 * oracle 11-12, h2, hsqldb
 * glassfish 2.1, toplink
 * jboss-eap 6-7, hibernate 3-5
@@ -317,9 +329,11 @@ The base for the model is any JPA-provider, the presentation of entity-beans wil
 
 Nano.h5 provides mechanisms to create a full configurable application from a given database definition file (ddl).
 
-Creating an UML-Diagram with perhaps _ArgoUML_, or creating an ER-Diagram with f.e. _architect_ (or online on _ponyorm_) you may generate a ddl (database-definition) script. Nano.H5 provides an ant-script (_mda.xml_) to generate an hsqldb-database generating entity beans through hibernate-tools or openjpa (script: _reverse-eng.xml_) for the given jdbc-connection. The ant-scripts use hibernate-tools or openjpa since there are no similar possibilities on other frameworks at the moment. We prefer the reverse engineering on _openjpa_ because there are lots of options to be set.
+Creating an UML-Diagram with perhaps _ArgoUML_, or creating an ER-Diagram with f.e. _architect_ (or online on _ponyorm_ or _drawdb.app_) you may generate a ddl (database-definition) script. Nano.H5 provides an ant-script (_mda.xml_) to generate an hsqldb-database generating entity beans through hibernate-tools or openjpa (script: _reverse-eng.xml_) for the given jdbc-connection. The ant-scripts use hibernate-tools or openjpa since there are no similar possibilities on other frameworks at the moment. We prefer the reverse engineering on _openjpa_ because there are lots of options to be set.
 
 The other option would be to have an existing _beans.jar_. This could be selected on the entry- or login-page of nano-h5. If you enter an absolute path for the attribute _JarFile_ inside the _Persistence_ page, this bean-file will be used to load the entity-classes. If you enter a relative path and the given file doesn't exist, it will be generated through hibernate-tools (if hibernate is in your environment!).
+
+A New way would be to use AI to get the DDL from for example ChatGPT/Gemini/Copilot. The AI is able to generate you the ER diagram, too.
 
 ##### Process Description
 
@@ -400,6 +414,9 @@ attr.getType().isInterface()
 9. attr.isMultiValue() //always the multivalues at the end!
 
 The found best attribute will be checked against an available database to be unique inside the current table-data.
+
+NOTE: for all html responses, you are able to define a simple regex to replace some expression with a desired one.
+      Simply change the ENV entry 'html.regex.replacement.sed' to your expression.
 
 ##### Configuration through Serialization
 
@@ -567,29 +584,46 @@ Example output of http://localhost:8067/rest/address/city/B* (gives you all addr
  */
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+### The BeanContainer as Data layer
+
+The BeanContainer provides data metadata and its access permissions. It provides the data through initialized actions
+like findBetween, etc.
+The serviceaccess and directaccess modules implement genericservices to be used by this actions on a database and o/r
+mapper.
+
+To initialize the BeanContainer to get its data from other data-layers you have to provide actions that get their data
+from e.g. rest-service calls.
+To do so, have a look at BeanContainer.initEmtpyServiceActions(...) to have a simple expample.
+
+### Cursus: The Event Sourcing Framework
+
+As part of the tsl2nano framework, the cursus library provides an implementation of a kind of the event sourcing pattern.
+persisting the state of a business entity (like an Order or Customer) as a sequence of state-changing events, the application reconstructs an entity’s current state by replaying the events.
+
+for further informations, have a look here: https://sourceforge.net/p/tsl2nano/code/ci/master/tree/tsl2.nano.cursus/cursus.md.html?format=raw
+
+
 ## Starting / Test
 
 ### Quick-Start
 
-* install a <a href="http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html">java jdk at least version 1.8</a>. If you only install a java jre-version, the bean-jar file cannot be generated - then you have to select an existing one.
+* install a <a href="https://openjdk.org/projects/jdk/">openjdk java</a> or <a href="https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html">corretto java jdk</a>  at least version 17. If you only install a java jre-version, the bean-jar file cannot be generated - then you have to select an existing one.
 * get the newest version of <a href="https://sourceforge.net/projects/tsl2nano/">tsl2.nano.h5</a>
-* start this jar file with _java -jar tsl2.nano.h5.[version-number].jar_. this will create the environments _nanoh5.environment_ and a _run.bat_.
-* go into the extracted sub-directory _sample_ and start the _Windows_-batch file _runServer.cmd_. This will start the sample database.
-* start the _run.bat_
-* if you are not on a _Windows_ system, start your internet browser with adress _localhost:8067_, or just do a double-click on the file _application.html_
-* In the center of the browser-page do a click on the centered link, starting with text 'Start...'
-* Do a login filling the user-name 'time' and password 'time' and clicking the Ok-Button.
+* start this jar file with _java -jar tsl2.nano.h5.[version-number].jar_. this will create the environments _nanoh5.environment_ and a _run.sh_ (or _run.bat_).
+* normally your standard browser will be opened with adress _localhost:8067_
+* just do a double-click on the file _application.html_
+* Do a login filling the user-name 'SADMIN' and password 'nanoh5' and clicking the Ok-Button.
 * After a while you will see all availabe entity-types to be browsable...
 
 ### Online Quick-Start with a great selection of Database-Models on PonyORM
 
-There are some online database-model creation/using provider like PonyORM (ponyorm.com) and ERDPlus (erdplus.com). This may be a fast possibility to see different database models working in tsl2.nano.h5.
+There are some online database-model creation/using provider like PonyORM (ponyorm.com) and ERDPlus (erdplus.com) and DrawDB (drawdb.app). This may be a fast possibility to see different database models working in tsl2.nano.h5.
 
 Since most UML-model designers will generate a DDL (database definition language) script which may use a specific database dialect, we try to use HSqldb as local database server with compatibility modes switched on. See _Database Providers and Dialects_ for more informations.
 
 Here is a short description how to use a model from PonyORM and starting a full database-application with web-start on that model:
 
- - using java 8, you have to add the tsl2.nano site from sourceforge *https://sourceforge.net/projects/tsl2nano/* to the exception list, to start jnlp without a real certification (only a self-certification is available, yet!)
+ - using java >=17, you have to add the tsl2.nano site from sourceforge *https://sourceforge.net/projects/tsl2nano/* to the exception list, to start jnlp without a real certification (only a self-certification is available, yet!)
  - open the link https://editor.ponyorm.com/user/pony/OnlineStore in your browser
  - select a datbase dialect on the top tab panel and click on it (prefered: oracle)
  - click the button _select all_
@@ -618,8 +652,6 @@ The tsl2.nano.h5 framework can be started through it's jar _tsl2.nano.h5-xxxxx.j
 
 On first start, the most important files will be created!
 
-Normally, you will start with an example: download the file _tsl2.nano.h5.x.y.z-hibernate.zip_ to have an example using lots of features of this project - you have a simple test database and are able to generate your bean jar, see a trivial application-extension, workflow, autorization and rule.
- 
 Feel free to test, whether a database-connection of a project you know is working with nano.h5....
 
 ### Using the sample-content
@@ -702,10 +734,10 @@ If you set it to true, the synthetic user will be the user asked by the login. I
 To create a hash for a new password start the following:
  
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-	java -cp tsl2.nano.h5.1.1.0-standalone.jar de.tsl2.nano.h5.User mypassword
+	java -cp tsl2.nano.h5-2.5.7.jar de.tsl2.nano.h5.User mypassword
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This hashcode then can be used inside the __usercheck.xml for the synthetic user:
+This hashcode then can be used inside the __usercheck.xml__ for the synthetic user:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1366,7 +1398,7 @@ createuser=MUSTER:mypasswd:SA::true
 If the skilled workers prefer to fill excel sheets instead of a properties file, a tabbed simple file (to be imported to excel like applications) is provided , too.
 
 
-TODO: instead of a properties or a excel like tabbed file a markdown file is on our todo list. this would be the best way to work with a full specification document, showing workflows etc. through gravidot inside the docu
+NOTE: instead of a properties or a excel like tabbed file a markdown file can be used through the DocmentWorker. This would be the best way to work with a full specification document, showing workflows etc. through gravidot inside the documentation
 
 ### Using specified Workflows
 
@@ -1464,7 +1496,7 @@ would be read to go through the flow. This will be done *now*. But you could sch
 
 ### Using specified ExcelWorkers
 
-ExcelWorkers are defined inside a tab-spaced flat text file, that can be exported from an excel-sheet. 
+ExcelWorkers are defined inside a tab-spaced flat text file (ending with '.csv'), that can be exported from an excel-sheet. 
 Inside the header lines, actions can be defined. All other lines hold the ID to a data element, an action name with parameter to be executed for this data element.
 
 The advantage is, a skilled worker is able to do specific actions on specific data to generate new data or something like a history. The initial idea
@@ -1527,7 +1559,7 @@ A programatic simple example:
 	assertEquals(2, policiert);
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-### A full markdown specification document
+### DocumentWorker: A full markdown specification document
 
 The specification exchange puts almost all specification elements together. A markdown specification document provides one step more:
 
@@ -1680,9 +1712,22 @@ this will look like:
 
 [[img src=h5.sample.layout.jpg]]
 	
+### Color Themes
+
+On a running tsl2 application it is possible to switch through simple mouse clicks between different color themes.
+
+Do a mouse click at the upper left corner (left of the BeanEx symbol to switch between the following color themes:
+
+* Light
+* Light-Contrast
+* Dark
+* Dark-Constrast
+* Dark-Image (copy another image to icons/background-image.jpg to change the picture)
+
 ### Configuring Presentation, Layout and Constraints
 
 Layouts and LayoutConstraints must be of type *Map* or *String*. If a string is given, this string will be set as element style.
+To add informations like company informations, impressum, contacts etc., the easiest way is to do that in your background-image.jpg
 
 Note: to add some help or informations for an entity or the application, you can put html files to the environment directory 'doc/'. If the application name is 'anyway', the help document will be searched in 'doc/anyway/entities/index.html'. If there is an entitiy of name 'Address', the help document will be searched in 'doc/entities/address.html'. To change these paths - perhaps to link to an url, change the dependent entry inside the environment.xml (e.g.: doc.url.address=http://anyurl.any)
 
@@ -1806,7 +1851,29 @@ Most Browsers will build unexpected results, so this feature is disabled on defa
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 	collector.ignore.groupby.expandables = true
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-	
+
+#### Frames: Adding addtional Panel Content on the left and right side - adding additional menu items under 'about'
+
+On normal html files, you have normally panels on the side and menu items to provide informations for the compony, the impressum, contact etc.
+
+You are able to:
+
+* add the additional content statically as html content
+* or you provide an implementation of IFrameProvider to provide the additional html content dynamically
+
+The framework looks for the 3 additional presentation files under:
+
+* *left panel*: presentation/frame/left-panel.frm
+* *right panel*: presentation/frame/right-panel.frm
+* *about menu actions*: presentation/frame/menu-actions.frm
+
+If any of them exists, it looks, if the content may only be the class name. If so, it loads the class as IFrameProvider (must be implemented).
+If not, the content is interpreted as html content to be placed statically.
+If menuactions contains html content, one menu action 'about' will be added to provide this html content on activation.
+
+You may fill iframe tags inside these frames. But the site, beeing reference by the source (src) can block the presentation. On the framework side, you have to
+provide the site url inside the environment property 'app.security.trusted.sites'.
+
 #### Creating a detailed summary for a bean collector
 
 Example using the standard summary function of the bean collector on numbers:
@@ -2025,13 +2092,15 @@ The entities have the following access methods:
 
 The icon is an optional reference to an attribute holding an image to be presented on the button.
 
-The simpliest way to create such a _Compositor_ is to use the BeanConfigurator of your current open detail bean:
+The simpliest way to create such a _Compositor_ is to use the BeanConfigurator of your current open detail bean (in this example: Charge):
 
 [[img src=h5.sample.config.compositor.png]]
 
 [[img src=h5.sample.config.compositor.detail.png]]
 
 If you put in the desired variables and click again 'Create Compositor' this compositor will be saved as virtual definition to be presented in the list of beans on the next start.
+
+For further informations, have a look at the environment folder: specification/readme.txt
 
 ##### Using the Compositor
 
@@ -2075,6 +2144,105 @@ If a cell starts with '=', it will be calculated and replaced by the result. The
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If a cell is bound into '<<' and '>>', the formula/action will be calculated without replacing the cell content with the result.
+
+#### Stateless Action Beans (virtual action beans)
+
+On first login, the application will load the beans, found inside the given beans jar file (inside the persistence defintions).
+This beans are created by a O/R mapper generator like hibernate-tools or openjpa.
+
+Then, virtual beans, found inside the folder 'presenetation/virtual' are added.
+
+If you start the administration 'Generate Opan API Client' action, the openapi generator will add these classes as virtual beans
+of type StatelessActionBean if their name ends with 'Api'.
+So, these are beans without persistence annotations from JPA like @Table or @Entity and are stored inside the folder 'presentation/virtual'.
+They are stateless and have not attributes but action buttons to start the web service calls.
+
+You can test it for example, with the testing rest service: https://github.com/bump-sh-examples/train-travel-api/raw/refs/heads/main/openapi.yaml
+
+#### The CMSBean (reading its content from urls of an content managment or file system)
+
+CMSBeans are loaded by default from folder 'specification/content' if existing. But you can use it in any other way.
+As example, you may copy the content from git 'tsl2nano/tsl2.nano.h5/doc/sample-applications'
+
+##### description
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/**
+ * Creates Beans from a given content url. 
+ * This url must point to a README.MD.
+ * The README.MD must contain a tag "{{NAMES}}" followed by a comma separated list of bean names.
+ * This bean names have to be found as child folders of the given baseurl (where the README.MD was found)
+ * So each bean has to have its own folder. If the name (=folder) starts with "-" it is marked as beeing a collection of sub beans.
+ * Each bean (=folder) has to have its own README.MD containing a tag "{{NAMES}}", specifying the attribute names.
+ * If a bean has actions, the names of these actions have to be specified after the tag {{ACTIONS}}.
+ * 
+ * Each attribute is defined by its 
+ *  - name (read from README.MD -> {{NAMES}})
+ *  - description (optional) read from {NAME}-description.txt
+ *  - presentable (optional) read from {NAME}-presentable.json
+ *  - image (optional)       read from {NAME}-image.jpg
+ *  - value                  read from {NAME}-value.obj
+ *
+ * The value will be interpreted by the content:
+ *  - url : the url will be called
+ *  - json: the json content will be wrapped into an object given by {NAME}-valuetype.txt
+ *  - endswith a standard extension like zip/jpg/tar: it is a download link
+ *  - otherwise: it is a simple string
+ * 
+ * All Actions (names are defined in README.MD through {{ACTION}} list) have to have the extension ".action"
+ * 
+ * Each Action will be interpreted by the content:
+ *  - class+method name (parameter: de.tsl2.nano.bean.def.Bean.class (to get all informations through current selected bean/attributes))
+ *  - url (starting with uri scheme expression (see https://en.wikipedia.org/wiki/List_of_URI_schemes))
+ *  - otherwise: shell action
+ */
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+##### A Simple Sample using the default attributes
+
+Samples can be seen at the tsl2nano sample-application site: https://sourceforge.net/projects/tsl2nano/files/sample-applications
+
+The list of sample applications is read from the README.MD file:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# TSL2 H5 Sample Applications
+
+To see the scope or area of the tsl2nano framework, we provide some very simple sample applications.
+All of them (exept the logbook) are created without any coding in java.
+If you start the default application tsl2.nano.h5, you are able to select this applications in the
+administration area to download and test them locally.
+
+Each sample application contains its own wiki page under sourceforge, to do a short description with
+some screenshots.
+
+{{NAMES}}: bestellung, em-2016, exam, ergebnisdienst, haushalt, logbook, magister, openclinica, skiller, store, timesheet
+
+See https://sourceforge.net/p/tsl2nano/wiki/timesheet or https://sourceforge.net/p/tsl2nano/wiki/magister etc.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For the sample application 'bestellung':
+
+bestellung-description.txt:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   Bestellung provides the organisation and input of reservations and orders.
+   It is able to show some statistics and tries to provide user friendly input masks.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+bestellung-image.url:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   https://sourceforge.net/p/tsl2nano/wiki/bestellung/attachment/bestellung-controller.jpg
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+bestellung-value.obj
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   https://sourceforge.net/projects/tsl2nano/files/sample-applications/${bean}/${bean}.zip
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+bestellung.action:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   de.tsl2.nano.h5.SampleApplicationBean.downloadAndExtract(de.tsl2.nano.bean.def.Bean)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+As you can see in the description, attributes can be defined much more flexible in its own folders.
 
 ### Bean Presentation
 
@@ -2484,9 +2652,12 @@ Example for a rule using another sub-rule:
 
 If an attribute holds data of type _byte[]_, it may be presented as image or any other non-textual type. The default-mechanism will declare the attributes type as _TYPE_DATA_ which will save the attributes value to a temporary file to be sent through http to the client and to be shown as image - or if a special style was defined, as _embed_, _object_, _audio_, _video_, _canvas_ or _device_ - as known from _HTML5_ embedded content tags.
 
-#### Interactive actions on images
+#### Interactive actions on images/pictures
 
 Using pixel or vector pictures as attribute content and defining a dependency listener of type _WebSocketDependencyListener_ will give you the possibility to let the user interact on data content. your dependency listener will have access to the clients mouse click position to refresh other attributes depending on that click into the picture or vector graphic.
+
+The client event would be of type WSEvent (coming from websocket listening on mouseclick). To use the mouse click position, use the methods
+wsEvent.getClickX() and wsEvent.getClickY().
 
 #### Attribute Encryption
 
@@ -3012,42 +3183,6 @@ Use that parameters for your activity condition.
 
 TODO: use bean-path to inspect condition expressions like 'times.type = F'.
 
-## Database Replication - Working Offline
-
-It is possible to replicate the data loaded from a remote database. The environments property _service.use.database.replication_ must be true (default is false!). The replication will be done through a second persistence-unit 'replication' (see _persistence.tml_ and finally _persistence.xml_). For each user an own local replication database (default url: _jdbc-replication_) will be created.
-
-The replication is done in it's own thread to avoid conflictions with the application. The O/R mapper will create all tables through bean informations. A special bean holds the information (time, id, change-type) about the changes done by the user. All data, loaded and edited by the current user will be replicated to a local database. Dependent data will be replicated, too, to have a valid datastore.
-*Warning*: On cycling bindings (@OneToMany <-> @ManyToOne) the mechanism will fail, if no cascading is defined! Then the relational data is not persisted yet but and therefor not persistable by the O/R mapper. There is no possibility to invoke that cascading on runtime. As alternative, NanoH5 provides a manual so called _entity-replication_ provided on each list of beans (inside the beancollector). 
-
-The replication connection is configurable like the persistence-unit is. But at the moment, only the combination hsqldb/h2 and hibernate are tested - and it's only usable in standalone-mode - without application-server!
-
-The replications h2 database will be started internally (configuration :see META-INF/persistence.tml).
-- database: jdbc:h2:./jdbc-replication
-
-If the model cycles entity relations, replication may fail. Sometimes, it helps to increase the heap memory (specially for the permormance) - if not, you should select other bean instance (base instances) before to replicate.
-
-### Entity Replication
-
-Each bean list (BeanCollector) provides a menu action for _replication_ of current loaded beans. The following dialog will ask for a source and a destination. If you export your data, the source should always be _PUNIT1_. If you import your data, the destination should always be _PUNIT1_.
-
-* PUNIT1    : standard persistence unit and database connection (_genericPersistenceUnit_)
-* PUNIT2    : secondary persistence unit (_replication_). only active, if _service.use.database.replication_ is true.
-* BYTES     : java object serialization
-* XML       : java object xml serialization
-* JAXB      : java object jaxb serialization. external libraries are needed!
-* SIMPLE_XML: java object serialization with _simplexml_. included in nanoh5.
-* YAML      : java object serialization with snakeyaml
-
-#### Examples
-
-* Source=PUNIT1, Destination=YAML   : current visible data will be *exported* from standard database to YAML files in the projects root directory
-* Source=YAML, Destination=PUNIT1   : data will be *imported* from YAML files in the projects root directory into the standard database
-* Source=PUNIT1, Destination=PUNIT2 : current visible data will be *exported* from standard database to the replication database
-* Source=PUNIT2, Destination=PUNIT1 : undefined! not able to select data from PUNIT2!
-
-*NOTE*: If you have cycling bindings (assozations in both directions) and no cascading defined, the replication import to the second persistence unit may fail.
-In that case, you may do an entity replication from PUNIT1 to any file-serialization (YAML, XML, etc.). Edit the file and remove the redirections from onetomany children to their parent (manytoone).
-
 ## A simple specification Workflow
 
 Another type of workflow is implemented as *Flow* inside the core package and extended in the *tsl2.nano.specification* module.
@@ -3086,6 +3221,47 @@ public class TaskTest {
 	}
 }
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+## Database Replication - Working Offline
+
+It is possible to replicate the data loaded from a remote database. The environments property _service.use.database.replication_ must be true (default is false!). The replication will be done through a second persistence-unit 'replication' (see _persistence.tml_ and finally _persistence.xml_). For each user an own local replication database (default url: _jdbc-replication_) will be created.
+
+The replication is done in it's own thread to avoid conflictions with the application. The O/R mapper will create all tables through bean informations. A special bean holds the information (time, id, change-type) about the changes done by the user. All data, loaded and edited by the current user will be replicated to a local database. Dependent data will be replicated, too, to have a valid datastore.
+*Warning*: On cycling bindings (@OneToMany <-> @ManyToOne) the mechanism will fail, if no cascading is defined! Then the relational data is not persisted yet but and therefor not persistable by the O/R mapper. There is no possibility to invoke that cascading on runtime. As alternative, NanoH5 provides a manual so called _entity-replication_ provided on each list of beans (inside the beancollector). 
+
+The replication connection is configurable like the persistence-unit is. But at the moment, only the combination hsqldb/h2 and hibernate are tested - and it's only usable in standalone-mode - without application-server!
+
+The replications database will be started internally (configuration :see META-INF/persistence.tml).
+- database: hsqldb port 9992
+
+If the model cycles entity relations, replication may fail. Sometimes, it helps to increase the heap memory (specially for the permormance) - if not, you should select other bean instance (base instances) before to replicate.
+
+NOTE: if active (service.use.database.replication.autothread=true), the automatic replication is done e.g. on re-searching in a beancollector (table).
+   it is not optimized and has problems on OneToMany connections not having CASCADETYPE=ALL - being the default (no cascading) generated by hibernate-tools!.
+NOTE: The replication is viewable on the login page (only admin mode!) if you expand the invisible second detail panel - the last item there.
+   Additional, have a look into the files of environments folder META-INF/persistence*.*ml.
+
+### Entity Replication
+
+Each bean list (BeanCollector) provides a menu action for _replication_ of current loaded beans. The following dialog will ask for a source and a destination. If you export your data, the source should always be _PUNIT1_. If you import your data, the destination should always be _PUNIT1_.
+
+* PUNIT1    : standard persistence unit and database connection (_genericPersistenceUnit_)
+* PUNIT2    : secondary persistence unit (_replication_). only active, if _service.use.database.replication_ is true.
+* BYTES     : java object serialization
+* XML       : java object xml serialization
+* JAXB      : java object jaxb serialization. external libraries are needed!
+* SIMPLE_XML: java object serialization with _simplexml_. included in nanoh5.
+* YAML      : java object serialization with snakeyaml
+
+#### Examples
+
+* Source=PUNIT1, Destination=YAML   : current visible data will be *exported* from standard database to YAML files in the projects root directory
+* Source=YAML, Destination=PUNIT1   : data will be *imported* from YAML files in the projects root directory into the standard database
+* Source=PUNIT1, Destination=PUNIT2 : current visible data will be *exported* from standard database to the replication database
+* Source=PUNIT2, Destination=PUNIT1 : undefined! not able to select data from PUNIT2!
+
+*NOTE*: If you have cycling bindings (assozations in both directions) and no cascading defined, the replication import to the second persistence unit may fail.
+In that case, you may do an entity replication from PUNIT1 to any file-serialization (YAML, XML, etc.). Edit the file and remove the redirections from onetomany children to their parent (manytoone).
 
 ## Working on multiple Databases
 
@@ -3145,6 +3321,14 @@ UserService.authenticate(String user, String password) {
 ...
 }
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+## Getting data from NoSQL databases or through REST calls
+
+If you don't need a connection to a relational database, you should implement the INanoPlugin interface.
+There the createBeanContainer() has to initiate the BeanContainer through a call to initServiceActions() providing actions to get the data
+from e.g. a NoSQL database or through REST services. And it has to return the list of bean/model classes.
+
+If you mix relational data and data provided by REST services, you may only use the URLExpression or WebClient on virtual bean attributes.
 
 ## Generating your Entities
 
@@ -3559,25 +3743,13 @@ Your implementation of  _INanoPlugin_ works as application inspector, changing t
  * @version $Revision$
  */
 public interface INanoPlugin extends Plugin {
-    /** do some inspections on authentication. The auth object is pre-filled */
-    void onAuthentication(IAuthorization auth);
-
     /**
      * change the default properties of the application. see 'environment.xml' for a list of all keys and their defaults
      */
     void configuration(SortedMap<Object, Object> properties, Map<Class<?>, Object> services);
 
-    /**
-     * The Html page-builder defines the creation of each response. you must return an instance of pageBuilder (null
-     * will result in errors)!
-     */
-    public <PAGE, OUTPUT, T extends IPageBuilder<PAGE, OUTPUT>> T definePresentationType(T pageBuilder);
-
-    /**
-     * for each bean type (belonging to an entity class) the default handling can be changed. the output can be found at
-     * the presentation directory
-     */
-    void defineBeanDefinition(BeanDefinition<?> beanDef);
+    /** do some inspections on authentication. The auth object is pre-filled */
+    void onAuthentication(IAuthorization auth);
 
     /**
      * before an authentication, the properties for the jpa persistence.xml will be defined. You can change these
@@ -3585,11 +3757,29 @@ public interface INanoPlugin extends Plugin {
      */
     void definePersistence(Persistence persistence);
 
+    /** do some initializings on the database. the connection-info is inside the persistence object */
+    void databaseGenerated(Persistence persistence);
+    
+    /** do some initializings on the jar-file. the jar-file-name is inside the persistence object */
+    void beansGenerated(Persistence persistence);
+    
+    /**
+     * The Html page-builder defines the creation of each response. you must return an instance of pageBuilder (null
+     * will result in errors)!
+     */
+    <PAGE, OUTPUT, T extends IPageBuilder<PAGE, OUTPUT>> T definePresentationType(T pageBuilder);
+
+    /**
+     * for each bean type (belonging to an entity class) the default handling can be changed. the output can be found at
+     * the presentation directory
+     */
+    void defineBeanDefinition(BeanDefinition<?> beanDef);
+
     /** before running the requested user interaction, you can inspect the action that will be called */
     void actionBeforeHandler(IAction<?> action);
 
     /** after running the requested user interaction, you can inspect the action that was called */
-    void actionAfterHandler(IAction<?> action);
+    default void actionAfterHandler(IAction<?> action) {}
 
     /**
      * on creating a new session, the workflow / navigation stack is defined by loading from 'workflow.xml' or if not
@@ -3605,6 +3795,40 @@ public interface INanoPlugin extends Plugin {
             Map<String, String> header,
             Map<String, String> parms,
             Map<String, String> files);
+
+    /** on each html response you are able to manipulate the dom transformed html response string */
+	default String manipulateHtmlResponse(String html) {
+		return html;
+	}
+
+	/** lets you change the response object - perhaps adding header values etc. */
+	default Response handleResponse(Response response) {
+		return response;
+	}
+
+	/** do anything on receiving a new message from a websocket client */
+	default void handleWebSocketMessage(WebSocket conn, String msg) {}
+
+	/** do anything on receiving a new message from a websocket client */
+	default void handleWebSocketMessage(WebSocket conn, ByteBuffer message) {}
+
+	/** the request has entered the session to work on. all request values were transferred to the workflow bean */
+	default void handleSessionRequest(NanoH5Session nanoH5Session, Map<String, String> parms) {}
+
+    /**
+     * @see BeanContainer.createBeanContainer()
+     * should create and register the BeanContainer by calling BeanContainer.initServiceActions(...).
+     * the BeanContainer provides all data. implement this method only, if you don't want to get the data
+     * through a relational database.
+     * e.g. getting the bean classes from an openapi implementation and the data through a rest service or a nosql database.
+     * if this method returns null, the origin method will be invoked with its  standard implementation. 
+     * returning a list of bean/model clesses, the origin method wont be called - you are responsable to create the BeanContainer.
+     * @param persistence persistence properties - only usable on relational databases
+     * @param runtimeClassloader nanoh5 classloader
+     * @return list of bean/model classes or null
+     */
+    @SuppressWarnings("rawtypes")
+    default List<Class> createBeanContainer(final Persistence persistence, PersistenceClassLoader runtimeClassloader) {return null;}
 }
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -3644,7 +3868,7 @@ maven build:
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-dependency-plugin</artifactId>
-				<version>3.0.2</version>
+				<version>${version.dependency.plugin}</version>
 				<executions>
 					<execution>
 						<id>upack-nanoh5</id>
@@ -4367,7 +4591,7 @@ Example Procfile:
 	# NOTE: change the path of jar file to be relative, starting on target/
 	#
 	# see .env vor environment variables - only for local start
-	web: java $NOLOGIN $NOSTARTPAGE $DEBUG $INTERNAL_DB $NO_DB_CHECK $TSL_SERVICE $TSL_SSL_ACTIVATE $TSL_SSL $TSL_SSL_FILE $TSL_SSL_PASSWORD $JAVAX_TSL12 $JAVAX_NET_DEBUG $JAVAX_TRUSTSTORE $JAVAX_TRUSTPASSWD -jar target/classes/tsl2.nano.h5-2.4.2-SNAPSHOT-standalone.jar target/classes/.nanoh5.timesheet "$APP_URL:$PORT"
+	web: java $NOLOGIN $NOSTARTPAGE $DEBUG $INTERNAL_DB $NO_DB_CHECK $TSL_SERVICE $TSL_SSL_ACTIVATE $TSL_SSL $TSL_SSL_FILE $TSL_SSL_PASSWORD $JAVAX_TSL12 $JAVAX_NET_DEBUG $JAVAX_TRUSTSTORE $JAVAX_TRUSTPASSWD -jar target/classes/tsl2.nano.h5-2.5.7.jar target/classes/.nanoh5.timesheet "$APP_URL:$PORT"
 
 ```
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -4768,6 +4992,55 @@ http://publib.boulder.ibm.com/infocenter/wsdoc400/v6r0/index.jsp?topic=/com.ibm.
 
 Actual list: http://infocenter.pentaho.com/help/index.jsp?topic=%2Fsupported_components%2Freference_jdbc_drivers.html
 
+## Migrations
+
+### Migration from 1.1.0 to 2.1.2
+
+Lots of refactorings have been done, maven has replaced ant, java 8 is used now and a new plugin mechanism was added.
+
+- Migration 1.1.0 -> 2.1.2
+	- alle environment jar-files löschen - ausser dem generierten beans jar file
+	- ClassFinder -> InputStream.readLine -> NPE <- install new jdk8 version
+	- policy file problem <- java_home to jre
+	- de.tsl2.nano.DefaultFormat -> de.tsl2.nano.core.util.DefaultFormat
+	- de.tsl2.nano.messaging.ChangeEvent -> de.tsl2.nano.core.messaging.ChangeEvent
+	- de.tsl2.nano.h5.timesheet.ActionImportHolidays in test ?
+
+## restart and stop multiple nanoh5 applications
+
+* create a new folder
+* copy the file restart-all.sh from tsl2.nano.h5/src/resources into that folders
+* download the current tsl2.nano.h5-x.x.x.jar into that folder
+* each application must have its own sub-folder
+* inside each application sub-folder there must be a run.sh and a runasservice.sh
+* change the port (and perhaps the name) in each runasservice.sh to avoid collisions
+* run ./restart-all.sh localhost without providing the applications in the network
+* run ./restart-all.sh stop to stop all applications
+* run ./restart-all.sh to provide all applications in the network (if you are secure ;-) )
+
+## how to get old nanoh5 applications run with new frameowrk version
+
+hint I: the sample applications have default password 'nanoh5'
+hint II: a script (upgrade-old-tsl2-apps.sh) to do this is inside the resources of tsl2.nano.h5
+
+* remove *.jar files - but not the database jar file and not the database driver jar!
+* perhaps change the HibernatePersistence entry for hibernate 5 provider
+* check your application port and the database port not to have a collision to another app
+* perhaps re-create passwords with SHA-512 (see documentation) and fill them into Users.xml
+* check your [USERNAME]-permissions.xml files. At least one should have admin permissions with: <basicPermission class="de.tsl2.nano.serviceaccess.aas.principal.APermission" actions="*" name0="*"/>
+* rename environment.xml to environment.xml.old and copy a recent one into the environment folder
+* check the following environment.xml entries:
+   * change class of entry 'app.update.last' from java.util.Date to java.sql.Date
+   * ..amdin..
+   * ..secure..
+   * ..database.internal..
+* copy your background image inside the icons folder to 'background-image.jpg'
+* if generating of beans jar file fails: replace the DTD path in hibernate.reveng.xml to 'https://hibernate.org/dtd/hibernate-reverse-engineering-3.0.dtd'
+* on tsl2nano applications you may have to start the database manually through the script 'runServer.cmd'
+* search for all .failed or .stacktrace files inside the environement to see errors on loading
+* if the database does not start (-> connection problem) remove '-web -webDaemon' from 'runServer.cmd' script and start it manually
+* if regexp expresssions in your presentation don't work, set environment property 'field.format.regexp.check.ignore' to true.
+
 ## FAQ Known Problems and some Solutions
 
 * Performance going down:
@@ -4783,6 +5056,7 @@ Actual list: http://infocenter.pentaho.com/help/index.jsp?topic=%2Fsupported_com
 	* if your beans don't decapitalize names the standard way, field names not be found. E.g. a name like MYName should decapitalized like this: MYName (not mYName!, see _Introspector.decapitalize(String name)_). If your beans can't be changed, you can switch the environment property _bean.attribute.decapitalize_ to _false_.
 * Beans showing currencys with EURO can't be saved
 	* Set the character encoding of your browser's current page to *UTF-8*. E.g. in Chrome: Menu=>Tools=>Encoding
+* bean/presenter not loaded: search for .failed and .stacktrace files. analize+fix the error through the .stacktrace file and remove the .failed extension
 * no datasource for Sqlite available - apache BasicDatasource uses JavaBeans what is not usable on android
 * ORMLite (4.48) not usable through persistence.xml because no EntityManagerFactory/EntityManager implementation available
 * hsqldb 1.8 is not able to do _select max(count(color)) from Colors group by color_
@@ -4827,20 +5101,6 @@ Actual list: http://infocenter.pentaho.com/help/index.jsp?topic=%2Fsupported_com
 	* -> you have changed the database structure. shutdown the h2 database before you add or change data
 * java.lang.NoSuchMethodError: org.hibernate.boot.registry.classloading.internal.ClassLoaderServiceImpl.withTccl(Lorg/hibernate/boot/registry/classloading/internal/ClassLoaderServiceImpl$Work;)Ljava/lang/Object;
   * -> version conflict for hibernate between 4 and 5. remove the hiberate 5 libraries     
-
-## Migrations
-
-### Migration from 1.1.0 to 2.1.2
-
-Lots of refactorings have been done, maven has replaced ant, java 8 is used now and a new plugin mechanism was added.
-
-- Migration 1.1.0 -> 2.1.2
-	- alle environment jar-files löschen - ausser dem generierten beans jar file
-	- ClassFinder -> InputStream.readLine -> NPE <- install new jdk8 version
-	- policy file problem <- java_home to jre
-	- de.tsl2.nano.DefaultFormat -> de.tsl2.nano.core.util.DefaultFormat
-	- de.tsl2.nano.messaging.ChangeEvent -> de.tsl2.nano.core.messaging.ChangeEvent
-	- de.tsl2.nano.h5.timesheet.ActionImportHolidays in test ?
 
  
 ## Changelog
@@ -4909,7 +5169,38 @@ Lots of refactorings have been done, maven has replaced ant, java 8 is used now 
  2.4.11 | 03.04.2022 | NEW: ExcelWorker, ObjectPrinter, SQLQuery, html-dialog fix ("Yes" -> true), timemout on findjars, NEW: search.mvn.org, jardownload.com, fix: page clear on submit
  2.4.12 | 18.09.2022 | NEW: SpecificationExchange, specification refactored: Workflow, ExcelWorker, (massive changes)Flow, Task, lots of conveniences extracted to util-classes, prepared to run on jdk-17, hsqldb-env refreshed for 2.7.0
  2.5.0  | 05.03.2023 | NEW: HATEOAS(restui), see EnvUpdate2v5v0: refactorings: serialization of actions with primitive attributes, move incubation packages, jdk17, h2-v2+ -> hsqldb2.7.1, hibernate 5, all dependencies/plugins updated
- 2.5.1  | 28.05.2023 | Fix secure users loading
+ 2.5.1  | 04.06.2023 | Fix secure users loading, fix etag 304, NEW module: modelkit
+ 2.5.2  | 24.11.2024 | dependency updates, h5 stylings enhanced, jmockit -> mockito (serviceacces, replication), complete json, yaml, xml de-/serializing,enhancing autotest,cursus: fix package: tsl2.nano->de.tsl2.nano , beanattribute respecting generic type,many fixes/enhancings on object creation, stringutil, ENV static self removed
+ 2.5.3  | 03.01.2025 | corrections on internationalization (generic regex creation), autotest valueset on json objects
+ 2.5.4  | 23.02.2025 | +script-engine (nashorn+dependencies), property asking, fixes on html dialog and replication, run scripts refactored, using formtarget=_blank for exports, specification: +doc, +timesheet-sample, refresh cursus (id: Long for hibernate 5)
+ 2.5.5  | 31.03.2025 | h5:+openapi-generate-scripts, stateless action beans, html-dialogs: timeout-close, minor fixes
+ 2.5.6  | 04.05.2025 | h5:+CMSBean, +admin: provide sample applications, prod/admin switch, adding users, layout: additional left/right panels and info menu
+ 2.5.7  | 25.05.2025 | hotfix: running on android, windows, fixes on openapi, sampleapplications, OSSRH -> maven central portal
+|------ | ---------- | -----------
 
-<style class="fallback">body{white-space:pre;font-family:monospace}</style><script src="markdeep.min.js"></script><script src="http://casual-effects.com/markdeep/latest/markdeep.min.js"></script>
-
+![entity-configuration](https://github.com/user-attachments/assets/5dbdcae8-2c4d-4668-a7e7-167963a4394f)
+![application+datbase-login](https://github.com/user-attachments/assets/405141e5-d843-4f01-b522-a9eb5a6f7e10)
+![entity-attribute-configuration](https://github.com/user-attachments/assets/10310ef5-c194-44d9-b817-0df74b333d40)
+![entity-browser-mobile](https://github.com/user-attachments/assets/a03b6d7a-f45e-4402-a0a9-23a1a72badd0)
+![entity-browser](https://github.com/user-attachments/assets/8121e232-3b95-4ecc-bcae-1553c72fcf4c)
+![entity-detaildialog](https://github.com/user-attachments/assets/b7efa180-27e3-4f45-ba85-155e408fb806)
+![entity-searchdialog](https://github.com/user-attachments/assets/6acd2256-c406-4800-a3ae-3c0924734ca8)
+![anyway](https://github.com/user-attachments/assets/ae833490-1549-4b24-be59-a04d31ced028)
+![genericservice-hierarchy](https://github.com/user-attachments/assets/fb7f01f0-5820-4d3e-916c-e189477b818a)
+![beanconfigator](https://github.com/user-attachments/assets/fa0bb53c-6ed3-4211-8523-f54a32d1a78e)
+![attributeconfigurator-new](https://github.com/user-attachments/assets/06a33a7b-8d2f-4e8e-8158-ca4a909a998a)
+![attribute-declaration-new](https://github.com/user-attachments/assets/be43414c-e6ed-4594-b9c3-f71269d8b6de)
+![h5 sample config compositor detail](https://github.com/user-attachments/assets/56e0d7e2-1f6c-42be-9d04-60a84563c681)
+![h5 sample compositor](https://github.com/user-attachments/assets/d12c4584-961a-4dba-8ff4-95e2c8f25139)
+![h5 sample database](https://github.com/user-attachments/assets/f212e94a-7628-44d9-a4d1-ce8fd85d9492)
+![h5 sample config compositor](https://github.com/user-attachments/assets/afda5b06-d41a-4717-bd74-040c8c42c4bb)
+![h5 sample entity-print](https://github.com/user-attachments/assets/9add57b1-5d62-4293-a329-d76635f2ff01)
+![h5 sample entity-config](https://github.com/user-attachments/assets/6497deb5-a94c-4f54-8c96-0c06dfb4fbe8)
+![h5 sample entity](https://github.com/user-attachments/assets/eb71e116-42c2-44d2-9317-a77f99fc50f4)
+![h5 sample entity-types](https://github.com/user-attachments/assets/782b9e04-c5f8-4d73-9ffb-6a3da085ba0f)
+![h5 sample entity-search](https://github.com/user-attachments/assets/91ff0dd6-39f6-4b15-9bb1-22184a0d5d77)
+![h5 sample persistence](https://github.com/user-attachments/assets/88474281-5998-4923-b26a-f5e9a52ff043)
+![h5 sample start](https://github.com/user-attachments/assets/b1012522-4df8-4e5c-ba0f-8591f00dc6a7)
+![nano-h5-overview](https://github.com/user-attachments/assets/a4a56dd0-e386-4789-a4ab-706a58028815)
+![nano h5 attributes](https://github.com/user-attachments/assets/2e0c3177-20b4-45cc-ba58-5298462cdf81)
+![valueexpression-hierarachy](https://github.com/user-attachments/assets/fe382696-e0d6-4402-8060-653e31bbf99f)
